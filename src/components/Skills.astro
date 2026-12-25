@@ -1,0 +1,155 @@
+---
+import Section from "./Section.astro";
+import { skills } from "../data/skills";
+---
+
+<Section title="Skills">
+  <div class="grid-wrap" data-skill-grid>
+    <span class="highlight" data-skill-highlight aria-hidden="true"></span>
+    <ul>
+      {skills.map((skill) => (
+        <li tabindex="0" data-skill-cell>
+          <span class="icon" data-skill-icon aria-hidden="true">
+            {skill.icon ? (
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d={skill.icon.path} /></svg>
+            ) : (
+              <span class="mark">{skill.mark}</span>
+            )}
+          </span>
+          <span class="name">{skill.name}</span>
+          <span class="sub">
+            <span class="tag">{skill.tag}</span>
+            <span class="detail">{skill.detail}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .grid-wrap {
+    position: relative;
+    max-width: 1180px;
+    margin: var(--space-lg) auto 0;
+    background: var(--bg);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 0.5rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    transition: color 0.2s ease;
+  }
+
+  li[data-active] {
+    color: var(--white);
+  }
+
+  .highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--burgundy);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    height: 28px;
+  }
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mark {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+
+  .name {
+    font-size: 0.95rem;
+  }
+
+  /* Tag and detail share one spot and swap on hover */
+  .sub {
+    display: grid;
+    overflow: hidden;
+    font-size: 0.72rem;
+  }
+
+  .tag,
+  .detail {
+    grid-area: 1 / 1;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .tag {
+    opacity: 0.6;
+  }
+
+  .detail {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  li[data-active] .tag {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  li[data-active] .detail {
+    opacity: 0.9;
+    transform: none;
+  }
+
+  @media (min-width: 600px) {
+    ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 850px) {
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    ul {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tag,
+    .detail {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import "../scripts/skills";
+</script>

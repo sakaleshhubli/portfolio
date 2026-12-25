@@ -23,6 +23,7 @@
   "type": "module",
   "dependencies": {
     "astro": "^7.5.3",
-    "gsap": "^3.15.1"
+    "gsap": "^3.15.1",
+    "simple-icons": "^16.41.0"
   }
 }
