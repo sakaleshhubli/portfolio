@@ -1,16 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/Navbar.astro";
+import Section from "../components/Section.astro";
 import { navLinks } from "../data/nav";
 ---
 
 <BaseLayout title="Sakku">
   <Navbar />
   <main>
-    {navLinks.map((name) => (
-      <section id={name.toLowerCase()}>
-        <h2>{name}</h2>
-      </section>
-    ))}
+    {navLinks.map((name) => <Section title={name} />)}
   </main>
 </BaseLayout>

@@ -1,43 +1,68 @@
 ---
+import ThemeToggle from "./ThemeToggle.astro";
 import { navLinks } from "../data/nav";
 ---
 
 <header>
   <nav>
-    <a href="/"><img src="/profile.jpg" alt="Sakku" width="44" height="44" /></a>
+    <a href="/" class="avatar">
+      <img src="/profile.jpg" alt="Sakku" width="44" height="44" />
+    </a>
     <ul>
       {navLinks.map((link) => (
         <li><a href={`#${link.toLowerCase()}`}>{link}</a></li>
       ))}
     </ul>
     <div class="actions">
-      <button type="button">Theme</button>
-      <a href="/resume.pdf" download>Resume</a>
+      <ThemeToggle />
+      <a href="/resume.pdf" class="pill pill-accent" download>Resume</a>
     </div>
   </nav>
 </header>
 
 <style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
   nav,
   ul,
   .actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: var(--space-md);
   }
 
   nav {
     justify-content: space-between;
-    padding: 1rem 2rem;
+    padding: var(--space-md) var(--space-lg);
   }
 
   ul {
-    list-style: none;
+    gap: var(--space-lg);
+    margin: 0;
     padding: 0;
+    list-style: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  ul a {
+    border-bottom: 2px solid transparent;
+  }
+
+  ul a:hover {
+    border-color: var(--burgundy);
   }
 
   img {
+    display: block;
+    border: 2px solid var(--burgundy);
     border-radius: 50%;
     object-fit: cover;
   }

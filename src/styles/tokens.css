@@ -1,0 +1,27 @@
+:root {
+  --burgundy: #800020;
+  --black: #0a0a0a;
+  --white: #f5f5f5;
+
+  --font-display: "Doto", monospace;
+  --font-body: "Space Mono", monospace;
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --radius-pill: 999px;
+
+  color-scheme: dark;
+  --bg: var(--black);
+  --text: var(--white);
+  --line: rgb(245 245 245 / 0.2);
+  --dot: rgb(245 245 245 / 0.12);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--white);
+  --text: var(--black);
+  --line: rgb(10 10 10 / 0.2);
+  --dot: rgb(10 10 10 / 0.15);
+}

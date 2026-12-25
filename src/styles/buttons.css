@@ -1,0 +1,23 @@
+.pill {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pill:hover {
+  border-color: var(--text);
+}
+
+.pill-accent,
+.pill-accent:hover {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--white);
+}

@@ -1,19 +1,5 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-}
-
-section {
-  min-height: 100vh;
-  padding: 2rem;
-}
+@import "@fontsource/doto/700.css";
+@import "@fontsource/space-mono/400.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./buttons.css";
