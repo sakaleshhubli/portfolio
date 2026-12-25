@@ -1,0 +1,1 @@
+export const navLinks = ["Skills", "Projects", "Experience", "Volunteering", "Blogs", "Contact"];

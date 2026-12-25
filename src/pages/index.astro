@@ -1,12 +1,16 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import { navLinks } from "../data/nav";
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sakku</title>
-  </head>
-  <body>
-    <h1>Portfolio loading...</h1>
-  </body>
-</html>
+
+<BaseLayout title="Sakku">
+  <Navbar />
+  <main>
+    {navLinks.map((name) => (
+      <section id={name.toLowerCase()}>
+        <h2>{name}</h2>
+      </section>
+    ))}
+  </main>
+</BaseLayout>

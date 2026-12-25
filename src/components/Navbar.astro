@@ -1,0 +1,44 @@
+---
+import { navLinks } from "../data/nav";
+---
+
+<header>
+  <nav>
+    <a href="/"><img src="/profile.jpg" alt="Sakku" width="44" height="44" /></a>
+    <ul>
+      {navLinks.map((link) => (
+        <li><a href={`#${link.toLowerCase()}`}>{link}</a></li>
+      ))}
+    </ul>
+    <div class="actions">
+      <button type="button">Theme</button>
+      <a href="/resume.pdf" download>Resume</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  nav,
+  ul,
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  nav {
+    justify-content: space-between;
+    padding: 1rem 2rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+</style>
