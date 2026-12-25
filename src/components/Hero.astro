@@ -1,0 +1,302 @@
+<section id="home" class="hero" aria-label="Introduction">
+  <div class="hero-inner">
+    <!-- Left: Name & Role -->
+    <div class="hero-copy">
+      <p class="eyebrow" data-hero-eyebrow>
+        <span class="dot" aria-hidden="true"></span>
+        <span>00 // Portfolio</span>
+      </p>
+
+      <h1 class="name">
+        <span class="mask">
+          <span class="line" data-hero-line>Sakaleshwar</span>
+        </span>
+        <span class="mask">
+          <span class="line accent-line" data-hero-line>C Hubli</span>
+        </span>
+      </h1>
+
+      <p class="role" data-hero-role>
+        <span class="slash" aria-hidden="true">/</span>
+        Software Engineer<span class="cursor" aria-hidden="true">_</span>
+      </p>
+
+      <div class="cta-row" data-hero-meta>
+        <a href="#projects" class="pill pill-accent">View Projects</a>
+        <a href="#contact" class="pill">Get in Touch</a>
+      </div>
+    </div>
+
+    <!-- Right: Interactive ASCII Portrait -->
+    <div class="hero-visual" data-hero-portrait>
+      <div class="frame" data-ascii-wrap>
+        <span class="tick tl" aria-hidden="true"></span>
+        <span class="tick tr" aria-hidden="true"></span>
+        <span class="tick bl" aria-hidden="true"></span>
+        <span class="tick br" aria-hidden="true"></span>
+
+        <canvas
+          data-ascii-canvas
+          data-src="/profile-ascii.png"
+          role="img"
+          aria-label="Interactive ASCII art portrait of Sakaleshwar C Hubli"
+        ></canvas>
+      </div>
+      <p class="caption" data-hero-meta>Interactive // Hover to disturb</p>
+    </div>
+  </div>
+
+  <a href="#skills" class="scroll-cue" data-hero-meta aria-label="Scroll to Skills">
+    <span>Scroll</span>
+    <span class="arrow" aria-hidden="true">↓</span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 6.5rem var(--space-lg) 3rem;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    width: min(1180px, 100%);
+    margin: 0 auto;
+  }
+
+  /* Left copy */
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    animation: blink 1.8s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .name {
+    font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+
+  .line {
+    display: block;
+  }
+
+  .accent-line {
+    color: var(--burgundy);
+  }
+
+  .role {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.88;
+  }
+
+  .slash {
+    color: var(--burgundy);
+  }
+
+  .cursor {
+    color: var(--burgundy);
+    animation: cursor-blink 1s steps(1) infinite;
+  }
+
+  @keyframes cursor-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+  }
+
+  /* Right ASCII portrait */
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .frame {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 1 / 1.05;
+    touch-action: none;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+
+  /* Minimal Nothing OS corner ticks */
+  .tick {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: color-mix(in srgb, var(--text) 35%, transparent);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .tl {
+    top: 0;
+    left: 0;
+    border-width: 1px 0 0 1px;
+  }
+
+  .tr {
+    top: 0;
+    right: 0;
+    border-width: 1px 1px 0 0;
+  }
+
+  .bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 1px 1px;
+  }
+
+  .br {
+    bottom: 0;
+    right: 0;
+    border-width: 0 1px 1px 0;
+  }
+
+  .caption {
+    margin: 0;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  /* Scroll indicator */
+  .scroll-cue {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    transform: translateX(-50%);
+    transition: opacity 0.2s ease;
+  }
+
+  .scroll-cue:hover {
+    opacity: 1;
+  }
+
+  .arrow {
+    color: var(--burgundy);
+    animation: bob 1.8s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      padding: 6rem 1.25rem 4rem;
+    }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 2.25rem;
+    }
+
+    .hero-copy {
+      align-items: center;
+    }
+
+    .cta-row {
+      justify-content: center;
+    }
+
+    .frame {
+      max-width: 360px;
+    }
+  }
+</style>
+
+<script>
+  import "../scripts/asciiPortrait";
+  import "../scripts/hero";
+</script>

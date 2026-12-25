@@ -1,6 +1,75 @@
-<button type="button" class="pill" data-theme-toggle aria-label="Toggle color theme">
-  Theme
+<button
+  type="button"
+  class="pill theme-toggle"
+  data-theme-toggle
+  aria-label="Toggle color theme"
+  title="Toggle theme"
+>
+  <span class="icon-wrap" aria-hidden="true">
+    <!-- Shown in dark mode (click for light) -->
+    <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+    <!-- Shown in light mode (click for dark) -->
+    <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+    </svg>
+  </span>
+  <span class="label label-light">Light</span>
+  <span class="label label-dark">Dark</span>
 </button>
+
+<style>
+  .theme-toggle {
+    padding: 0.48rem 0.85rem;
+  }
+
+  .icon-wrap {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+  }
+
+  .icon {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  }
+
+  .icon-moon,
+  .label-dark {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+
+  .label-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="light"]) .icon-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+  }
+
+  :global(:root[data-theme="light"]) .icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  :global(:root[data-theme="light"]) .label-light {
+    display: none;
+  }
+
+  :global(:root[data-theme="light"]) .label-dark {
+    display: inline;
+    opacity: 1;
+    transform: none;
+  }
+</style>
 
 <script>
   import "../scripts/theme";
