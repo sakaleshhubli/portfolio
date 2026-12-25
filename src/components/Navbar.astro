@@ -17,7 +17,8 @@ import { navLinks } from "../data/nav";
       {navLinks.map((link) => (
         <li data-nav-stagger>
           <a href={`#${link.toLowerCase()}`} data-nav-link data-label={link}>
-            {link}
+            <span class="label-sizer" aria-hidden="true">{link}</span>
+            <span class="label-text" data-scramble-text>{link}</span>
           </a>
         </li>
       ))}
@@ -219,6 +220,26 @@ import { navLinks } from "../data/nav";
     border-radius: 50%;
     background: var(--burgundy);
     transform: translateX(-50%);
+  }
+
+  .label-sizer {
+    display: block;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .label-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .nav-links :global(.glyph) {
+    color: var(--accent-text);
   }
 
   /* Right actions */

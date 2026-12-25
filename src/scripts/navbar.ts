@@ -43,24 +43,32 @@ function scramble(el: HTMLElement) {
   const label = el.dataset.label;
   if (!label) return;
 
+  const textEl = el.querySelector<HTMLElement>("[data-scramble-text]") ?? el;
   const prev = scrambleTimers.get(el);
   if (prev) window.clearInterval(prev);
 
   let frame = 0;
   const total = label.length * 2;
   const timer = window.setInterval(() => {
-    el.textContent = label
-      .split("")
-      .map((char, i) => {
-        if (i < frame / 2) return char;
-        return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-      })
-      .join("");
+    const resolved = Math.floor(frame / 2);
+    const frag = document.createDocumentFragment();
 
+    for (let i = 0; i < label.length; i++) {
+      if (i < resolved) {
+        frag.append(label[i]);
+      } else {
+        const span = document.createElement("span");
+        span.className = "glyph";
+        span.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        frag.append(span);
+      }
+    }
+
+    textEl.replaceChildren(frag);
     frame += 1;
     if (frame > total) {
       window.clearInterval(timer);
-      el.textContent = label;
+      textEl.textContent = label;
     }
   }, 24);
 
