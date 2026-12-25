@@ -1,4 +1,4 @@
-export type ShapeName = "vectors" | "pulse" | "chip" | "book";
+export type ShapeName = "ascii" | "vectors" | "pulse" | "chip" | "book";
 
 interface Project {
   name: string;
@@ -11,12 +11,12 @@ interface Project {
 
 export const projects: Project[] = [
   {
-    name: "Quiver",
-    tag: "Vector database",
-    summary: "Built from scratch. SIMD and Rayon cut top-k search over 100k vectors from 39 ms to 5.4 ms.",
-    stack: "Rust · SIMD · Rayon · Criterion",
-    url: "https://github.com/sakaleshhubli/quiver",
-    shape: "vectors",
+    name: "goski",
+    tag: "Image to ASCII",
+    summary: "Live preview in the browser, with TXT, HTML and PNG exports from a single Go binary.",
+    stack: "Go · TypeScript · React · Tailwind",
+    url: "https://github.com/sakaleshhubli/goski",
+    shape: "ascii",
   },
   {
     name: "Early Sepsis Detection",

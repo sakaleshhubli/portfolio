@@ -19,17 +19,11 @@ const line = (c: CanvasRenderingContext2D, ...points: number[]) => {
 
 // Each shape is drawn once on a hidden canvas, then sampled into points
 const drawings: Record<ShapeName, Draw> = {
-  vectors(c) {
-    const tips = [[176, 40], [188, 118], [120, 18], [40, 52], [150, 168]];
-    for (const [x, y] of tips) {
-      line(c, 90, 130, x, y);
-      const a = Math.atan2(y - 130, x - 90);
-      line(c, x - 18 * Math.cos(a - 0.5), y - 18 * Math.sin(a - 0.5), x, y,
-        x - 18 * Math.cos(a + 0.5), y - 18 * Math.sin(a + 0.5));
-    }
-    c.beginPath();
-    c.arc(90, 130, 9, 0, Math.PI * 2);
-    c.fill();
+    ascii(c) {
+    c.font = "bold 150px monospace";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillText("@", SIZE / 2, SIZE / 2);
   },
   pulse(c) {
     line(c, 8, 105, 50, 105, 64, 88, 76, 105, 88, 105, 102, 28, 118, 176, 132, 105, 146, 105, 160, 80, 174, 105, 192, 105);

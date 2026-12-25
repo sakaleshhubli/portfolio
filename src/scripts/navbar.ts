@@ -198,3 +198,8 @@ for (const link of drawerLinks) {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && drawerOpen) setDrawer(false);
 });
+
+// Close the drawer when the window widens past the mobile layout
+matchMedia("(min-width: 981px)").addEventListener("change", (e) => {
+  if (e.matches && drawerOpen) setDrawer(false);
+});

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import ScrollTicks from "../components/ScrollTicks.astro";
 
 interface Props {
   title: string;
@@ -27,5 +28,6 @@ const { title } = Astro.props;
   </head>
   <body>
     <slot />
+    <ScrollTicks />
   </body>
 </html>

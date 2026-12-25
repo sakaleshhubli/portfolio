@@ -130,10 +130,6 @@ if (container && canvas) {
     if (p.touchesBg) alphaVal *= isLight ? 0.75 : 0.65;
     alphaVal *= p.fade;
 
-    // Soft outer contour + bottom fade
-    if (p.touchesBg) alphaVal *= 0.65;
-    alphaVal *= p.fade;
-
     if (alphaVal < 0.08) {
       p.charIdx = 0;
       p.bucket = 0;
