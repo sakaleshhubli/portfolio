@@ -72,7 +72,7 @@ if (container && canvas) {
   function buildAtlas() {
     if (!actx || fontSize <= 0) return;
 
-    const pxFont = Math.max(6, Math.round(fontSize * dpr));
+    const pxFont = Math.max(6, Math.round(fontSize * (isLight ? 1.08 : 1) * dpr));
     slotW = Math.ceil(pxFont * 1.12);
     slotH = Math.ceil(pxFont * 1.18);
     halfSlotW = slotW * 0.5;
@@ -102,7 +102,7 @@ if (container && canvas) {
     actx.globalAlpha = 1;
   }
 
-  function applyThemeToParticle(p: Particle) {
+    function applyThemeToParticle(p: Particle) {
     let d: number;
     let alphaVal: number;
     const lum = p.touchesBg
@@ -112,12 +112,23 @@ if (container && canvas) {
       : p.lum;
 
     if (isLight) {
-      d = Math.pow(1 - lum, 0.92);
-      alphaVal = Math.max(0.14, Math.min(1, 0.14 + d * 0.86));
+      if (p.isShawl) {
+        // Bold oxblood burgundy while preserving draped fold lines
+        d = Math.max(0.65, Math.min(1, 0.65 + (1 - lum) * 0.4));
+        alphaVal = Math.max(0.85, Math.min(1, 0.85 + d * 0.15));
+      } else {
+        // Richer skin, rims, nose, and beard while keeping teeth open
+        d = Math.pow(1 - lum, 0.52);
+        alphaVal = Math.max(0.55, Math.min(1, 0.55 + d * 0.45));
+      }
     } else {
       d = Math.max(0.15, Math.pow(lum, 0.8));
       alphaVal = Math.max(0.18, Math.min(1, 0.1 + d * 0.9));
     }
+
+    // Soft outer contour + bottom fade
+    if (p.touchesBg) alphaVal *= isLight ? 0.75 : 0.65;
+    alphaVal *= p.fade;
 
     // Soft outer contour + bottom fade
     if (p.touchesBg) alphaVal *= 0.65;
@@ -235,8 +246,8 @@ if (container && canvas) {
 
   function syncTheme() {
     isLight = document.documentElement.dataset.theme === "light";
-    fgColor = isLight ? "#0a0a0a" : "#f5f5f5";
-    accentColor = isLight ? "#800020" : "#c42e52";
+    fgColor = isLight ? "#000000" : "#f5f5f5";
+    accentColor = isLight ? "#5f0018" : "#c42e52";
     hoverColor = isLight ? "#800020" : "#ff4d79";
     buildAtlas();
     for (let i = 0; i < particles.length; i++) {
