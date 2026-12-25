@@ -1,5 +1,19 @@
-@import "@fontsource/doto/700.css";
-@import "@fontsource/space-mono/400.css";
 @import "./tokens.css";
 @import "./base.css";
 @import "./buttons.css";
+
+@font-face {
+  font-family: "NDot 55";
+  src: url("/fonts/NDot_55.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "NType82";
+  src: url("/fonts/NType82-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
