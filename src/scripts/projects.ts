@@ -9,10 +9,16 @@ if (root) {
   );
 
   let distance = 0; // how far the cards need to travel sideways
+  let ticking = false;
+  let lastWidth = window.innerWidth;
+  let lastPinned = canPin.matches;
 
-  const progressBar = (value: number) => (bar.style.transform = `scaleX(${value})`);
+  const progressBar = (value: number) => {
+    bar.style.transform = `scaleX(${value})`;
+  };
 
   function update() {
+    ticking = false;
     if (distance > 0) {
       const progress = Math.min(Math.max(-root!.getBoundingClientRect().top / distance, 0), 1);
       track.style.transform = `translateX(${-progress * distance}px)`;
@@ -23,11 +29,29 @@ if (root) {
     }
   }
 
+  function scheduleUpdate() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+
   function measure() {
+    const widthChanged = window.innerWidth !== lastWidth;
+    const pinChanged = canPin.matches !== lastPinned;
+
+    // Ignore mobile address-bar height changes so horizontal swipe position isn't reset
+    if (!canPin.matches && !pinChanged && !widthChanged) {
+      scheduleUpdate();
+      return;
+    }
+
+    lastWidth = window.innerWidth;
+    lastPinned = canPin.matches;
+
     root!.classList.toggle("is-pinned", canPin.matches);
     track.style.transform = "";
     root!.style.height = "";
-    viewport.scrollLeft = 0;
+    if (pinChanged || widthChanged) viewport.scrollLeft = 0;
 
     distance = canPin.matches ? Math.max(track.scrollWidth - viewport.clientWidth, 0) : 0;
     if (distance > 0) root!.style.height = `${window.innerHeight + distance}px`;
@@ -46,8 +70,8 @@ if (root) {
     window.scrollTo({ top: top + Math.min(Math.max(offset, 0), distance) });
   });
 
-  window.addEventListener("scroll", update, { passive: true });
-  viewport.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  viewport.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", measure);
   measure();
 }

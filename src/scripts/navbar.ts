@@ -113,11 +113,24 @@ navList?.addEventListener("focusout", (e) => {
   }
 });
 
+function setActiveLink(match: HTMLAnchorElement | null) {
+  if (match === activeLink) return;
+  activeLink?.removeAttribute("aria-current");
+  activeLink = match;
+  activeLink?.setAttribute("aria-current", "true");
+  moveIndicator(activeLink);
+}
+
+const isAtBottom = () =>
+  window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+
 // Track active section while scrolling
 const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
 if (sections.length > 0 && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries) => {
+      if (window.scrollY < 40 || isAtBottom()) return;
+
       const visible = entries
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -125,12 +138,7 @@ if (sections.length > 0 && "IntersectionObserver" in window) {
       if (!visible) return;
       const id = visible.target.id;
       const match = links.find((l) => l.getAttribute("href") === `#${id}`) ?? null;
-      if (match === activeLink) return;
-
-      activeLink?.removeAttribute("aria-current");
-      activeLink = match;
-      activeLink?.setAttribute("aria-current", "true");
-      moveIndicator(activeLink);
+      setActiveLink(match);
     },
     { rootMargin: "-35% 0px -45% 0px", threshold: [0, 0.25, 0.5, 0.75] }
   );
@@ -138,8 +146,10 @@ if (sections.length > 0 && "IntersectionObserver" in window) {
   for (const section of sections) observer.observe(section);
 }
 
-// Scroll progress hairline + scrolled state
+// Scroll progress hairline + scrolled state (rAF-throttled)
+let scrollTicking = false;
 function onScroll() {
+  scrollTicking = false;
   const max = document.documentElement.scrollHeight - window.innerHeight;
   const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
 
@@ -147,9 +157,21 @@ function onScroll() {
     progressBar.style.transform = `scaleX(${progress})`;
   }
   header?.classList.toggle("is-scrolled", window.scrollY > 40);
+
+  if (window.scrollY < 40) {
+    setActiveLink(null);
+  } else if (isAtBottom() && links.length > 0) {
+    setActiveLink(links[links.length - 1]);
+  }
 }
 
-window.addEventListener("scroll", onScroll, { passive: true });
+function scheduleScroll() {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(onScroll);
+}
+
+window.addEventListener("scroll", scheduleScroll, { passive: true });
 window.addEventListener("resize", () => moveIndicator(activeLink, true));
 document.fonts?.ready.then(() => moveIndicator(activeLink, true));
 onScroll();

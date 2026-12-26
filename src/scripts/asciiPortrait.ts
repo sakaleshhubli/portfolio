@@ -481,7 +481,7 @@ if (container && canvas) {
         };
 
         applyThemeToParticle(particle);
-        if (particle.charIdx === 0) continue;
+        if (particle.fade < 0.02) continue;
         particles.push(particle);
       }
     }
