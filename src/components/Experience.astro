@@ -1,0 +1,72 @@
+---
+import Section from "./Section.astro";
+import { experience } from "../data/experience";
+---
+
+<Section title="Experience">
+  <ol>
+    {experience.map((role) => (
+      <li>
+        <p class="period">{role.start} - {role.end}</p>
+        <h3>{role.title}</h3>
+        <p class="company">{role.company}</p>
+        {role.points.length > 0 && (
+          <ul>
+            {role.points.map((point) => <li>{point}</li>)}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  ol {
+    max-width: 1180px;
+    margin: var(--space-lg) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol > li {
+    position: relative;
+    padding: 0 0 var(--space-lg) var(--space-lg);
+    border-left: 1px dashed var(--line);
+  }
+
+  ol > li::before {
+    content: "";
+    position: absolute;
+    top: 0.2rem;
+    left: -6px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--burgundy);
+  }
+
+  .period {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  h3 {
+    margin: var(--space-sm) 0 0;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+  }
+
+  .company {
+    margin: var(--space-sm) 0 0;
+    font-size: 1.4rem;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
+</style>

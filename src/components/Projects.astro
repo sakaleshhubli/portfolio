@@ -2,177 +2,73 @@
 import { projects } from "../data/projects";
 ---
 
-<section id="projects" data-projects style={`--count: ${projects.length}`}>
+<section id="projects" data-projects>
   <div class="stage">
-    <h2>Projects</h2>
+    <div class="heading">
+      <h2>Projects</h2>
+      <span class="line" aria-hidden="true"><span data-bar></span></span>
+    </div>
 
-    <div class="viewport">
+    <div class="viewport" data-viewport>
       <ul data-track>
         {projects.map((project, i) => (
-          <li data-project data-shape={project.shape}>
-            <div class="card" aria-hidden="true">
-              <span class="number">0{i + 1}</span>
-            </div>
-            <p class="tag">0{i + 1} · {project.tag}</p>
-            <h3>{project.name}</h3>
-            <p class="summary">{project.summary}</p>
-            <p class="stack">{project.stack}</p>
-            <a class="pill" href={project.url} target="_blank" rel="noreferrer">GitHub ↗</a>
+          <li>
+            <article>
+              <p class="case">Case #00{i + 1}</p>
+              <span class="stamp">{project.status}</span>
+
+              <div class="shot">
+                {project.image ? (
+                  <img src={project.image} alt={`Screenshot of ${project.name}`} width="960" height="600" loading="lazy" />
+                ) : (
+                  <span class="mark" aria-hidden="true">{project.mark}</span>
+                )}
+              </div>
+
+              <p class="meta">{project.meta}</p>
+              <h3>{project.name}</h3>
+              <p class="tagline">{project.tagline}</p>
+              <p class="description">{project.description}</p>
+
+              <ul class="stack">
+                {project.stack.map((item) => <li>{item}</li>)}
+              </ul>
+
+              <div class="links">
+                {project.demo && (
+                  <a class="pill pill-accent" href={project.demo} target="_blank" rel="noreferrer">Live demo ↗</a>
+                )}
+                <a class="pill" href={project.repo} target="_blank" rel="noreferrer">Code ↗</a>
+              </div>
+            </article>
           </li>
         ))}
       </ul>
-      <canvas data-particles aria-hidden="true"></canvas>
-    </div>
-
-    <div class="progress" aria-hidden="true">
-      <span data-count>01</span>
-      <span class="line"><span data-bar></span></span>
-      <span>0{projects.length}</span>
     </div>
   </div>
 </section>
 
 <style>
   section {
-    padding: var(--space-lg);
+    padding: var(--space-lg) 0;
     scroll-margin-top: 5rem;
   }
 
-  h2,
-  ul {
-    max-width: 1180px;
-    margin: 0 auto;
+  .heading,
+  [data-track] {
+    --edge: max(var(--space-lg), (100% - 1180px) / 2);
+  }
+
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: 0 var(--edge);
   }
 
   h2 {
-    width: 100%;
     font-size: 3rem;
     text-transform: uppercase;
-  }
-
-  /* Plain stacked list: used without JavaScript or with reduced motion */
-  ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: var(--space-lg);
-    margin-top: var(--space-lg);
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    text-align: center;
-  }
-
-  .card {
-    height: clamp(180px, 40svh, 440px);
-    margin-bottom: var(--space-md);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background:
-      radial-gradient(var(--dot) 1px, transparent 1px) 0 0 / 12px 12px,
-      linear-gradient(to top, color-mix(in srgb, var(--burgundy) 45%, var(--bg)), var(--bg) 75%);
-  }
-
-  .number {
-    display: block;
-    padding: 0.75rem 1rem;
-    text-align: left;
-    font-family: var(--font-display);
-    font-size: 2rem;
-    opacity: 0.4;
-  }
-
-  h3 {
-    font-size: 1.5rem;
-    text-transform: uppercase;
-  }
-
-  p {
-    margin: 0.4rem 0;
-    font-size: 0.85rem;
-  }
-
-  .tag,
-  .stack {
-    font-size: 0.72rem;
-    opacity: 0.65;
-    text-transform: uppercase;
-  }
-
-  canvas,
-  .progress {
-    display: none;
-  }
-
-  /* Scroll-driven gallery. The script adds .is-scrolling */
-  .is-scrolling {
-    height: calc(var(--count) * 90svh);
-    padding: 0;
-  }
-
-  .is-scrolling .stage {
-    position: sticky;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--space-md);
-    height: 100svh;
-    padding: 5.5rem 0 var(--space-md);
-    overflow: hidden;
-  }
-
-  .is-scrolling h2 {
-    padding: 0 var(--space-lg);
-  }
-
-  .viewport {
-    position: relative;
-  }
-
-  .is-scrolling ul {
-    --card: min(320px, 72vw);
-    display: flex;
-    gap: clamp(2rem, 9vw, 8rem);
-    max-width: none;
-    margin: 0;
-    padding: 0 calc(50% - var(--card) / 2);
-    will-change: transform;
-  }
-
-  .is-scrolling li {
-    flex: 0 0 var(--card);
-    opacity: 0.35;
-    cursor: pointer;
-    transition: opacity 0.4s ease;
-  }
-
-  .is-scrolling li[data-active] {
-    opacity: 1;
-    cursor: default;
-  }
-
-  /* The dots float over the card area only, so they never cover the text */
-  .is-scrolling canvas {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: min(620px, 100%);
-    height: clamp(180px, 40svh, 440px);
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-
-  .is-scrolling .progress {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    width: min(1180px, 100%);
-    margin: 0 auto;
-    padding: 0 var(--space-lg);
-    font-size: 0.75rem;
   }
 
   .line {
@@ -188,8 +84,180 @@ import { projects } from "../data/projects";
     transform: scaleX(0);
     transform-origin: left;
   }
+
+  /* Default: swipe sideways. Used on phones and without JavaScript */
+  .viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--space-lg);
+  }
+
+  [data-track] {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    padding: var(--space-lg) var(--space-lg);
+    list-style: none;
+  }
+
+  [data-track] > li {
+    width: min(340px, 82vw);
+    scroll-snap-align: start;
+  }
+
+  article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-md);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text) 4%, var(--bg));
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  article:hover,
+  article:focus-within {
+    border-color: var(--burgundy);
+    transform: translateY(-8px);
+  }
+
+  .case,
+  .meta {
+    margin: 0;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .stamp {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 1;
+    padding: 0.15rem 0.5rem;
+    border: 2px solid var(--accent-text, var(--burgundy));
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--accent-text, var(--burgundy));
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transform: rotate(6deg);
+  }
+
+  .shot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    margin: var(--space-md) 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(var(--dot) 1px, transparent 1px) 0 0 / 10px 10px,
+      color-mix(in srgb, var(--burgundy) 30%, var(--bg));
+    transform: rotate(-1.5deg);
+    transition: transform 0.3s ease;
+  }
+
+  li:nth-child(even) .shot {
+    transform: rotate(1.5deg);
+  }
+
+  article:hover .shot {
+    transform: rotate(0) scale(1.03);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .mark {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+  }
+
+  h3 {
+    margin: 0.3rem 0;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+  }
+
+  .tagline,
+  .description {
+    margin: 0 0 var(--space-sm);
+    font-size: 0.8rem;
+  }
+
+  .description {
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--line);
+    opacity: 0.8;
+  }
+
+  .stack,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .stack {
+    margin: 0 0 var(--space-md);
+    padding: 0;
+    list-style: none;
+  }
+
+  .stack li {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font-size: 0.68rem;
+  }
+
+  .links {
+    margin-top: auto;
+  }
+
+  /* Desktop: the script pins the section, and scrolling down moves the cards */
+  .is-pinned {
+    padding: 0;
+  }
+
+  .is-pinned .stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100svh;
+    padding-top: 4.5rem;
+  }
+
+  .is-pinned .viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+
+  .is-pinned [data-track] {
+    padding-inline: var(--edge);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    article,
+    .shot {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
-  import "../scripts/projects/gallery";
+  import "../scripts/projects";
 </script>

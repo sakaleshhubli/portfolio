@@ -1,45 +1,60 @@
-export type ShapeName = "ascii" | "vectors" | "pulse" | "chip" | "book";
-
 interface Project {
   name: string;
-  tag: string;
-  summary: string;
-  stack: string;
-  url: string;
-  shape: ShapeName;
+  status: string;
+  meta: string;
+  tagline: string;
+  description: string;
+  stack: string[];
+  repo: string;
+  demo?: string;
+  image?: string; // a screenshot in public/projects/
+  mark: string; // shown when there is no screenshot
 }
 
 export const projects: Project[] = [
   {
     name: "goski",
-    tag: "Image to ASCII",
-    summary: "Live preview in the browser, with TXT, HTML and PNG exports from a single Go binary.",
-    stack: "Go · TypeScript · React · Tailwind",
-    url: "https://github.com/sakaleshhubli/goski",
-    shape: "ascii",
+    status: "Live",
+    meta: "Web app / 2026",
+    tagline: "Drop an image, get it back in type.",
+    description: "Image to ASCII converter. The preview runs in your browser, and a Go server exports TXT, HTML and PNG.",
+    stack: ["Go", "TypeScript", "React", "Tailwind"],
+    repo: "https://github.com/sakaleshhubli/goski",
+    demo: "https://goski-kujf.onrender.com/",
+    image: "/projects/goski.webp",
+    mark: "@#",
   },
   {
-    name: "Early Sepsis Detection",
-    tag: "Machine learning",
-    summary: "Leak-free patient-level pipeline where XGBoost beat LSTM and GRU baselines.",
-    stack: "Python · XGBoost · PyTorch · Streamlit",
-    url: "https://github.com/sakaleshhubli/Sepsis-Detection",
-    shape: "pulse",
+    name: "Quiver",
+    status: "In progress",
+    meta: "Database / 2026",
+    tagline: "A vector database from scratch.",
+    description: "Stores embeddings and finds nearest neighbours with exact search or an HNSW graph index.",
+    stack: ["Rust", "Rayon", "HNSW", "Criterion"],
+    repo: "https://github.com/sakaleshhubli/quiver",
+    image: "/projects/quiver.webp",
+    mark: "TOP-K",
   },
   {
     name: "GameBoy Emulator",
-    tag: "Emulation",
-    summary: "CPU, PPU, APU and cartridge banking, running homebrew ROMs.",
-    stack: "Rust · Cargo",
-    url: "https://github.com/sakaleshhubli/GameBoy-Emulator-Rust",
-    shape: "chip",
+    status: "Playable",
+    meta: "Emulator / 2026",
+    tagline: "The original Game Boy, in Rust.",
+    description: "CPU, graphics, all four sound channels and cartridge banking, built to run homebrew ROMs.",
+    stack: ["Rust", "Cargo"],
+    repo: "https://github.com/sakaleshhubli/GameBoy-Emulator-Rust",
+    image: "/projects/gameboy.webp",
+    mark: "DMG",
   },
   {
-    name: "Book Review API",
-    tag: "Backend",
-    summary: "REST API with JWT authentication and role-based access control.",
-    stack: "Python · Flask · MySQL · JWT",
-    url: "https://github.com/sakaleshhubli/flask-book-review-api",
-    shape: "book",
+    name: "Early Sepsis Detection",
+    status: "Research",
+    meta: "Machine learning / 2026",
+    tagline: "Spotting sepsis risk hour by hour.",
+    description: "Scores ICU patient records every hour and shows which measurements pushed the risk up.",
+    stack: ["Python", "XGBoost", "PyTorch", "Streamlit"],
+    repo: "https://github.com/sakaleshhubli/Sepsis-Detection",
+    image: "/projects/sepsis.webp",
+    mark: "ICU",
   },
 ];
