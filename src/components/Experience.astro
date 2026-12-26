@@ -33,8 +33,12 @@ import { experience } from "../data/experience";
     padding: 0 0 var(--space-lg) var(--space-lg);
     border-left: 1px dashed var(--line);
   }
+  
+  ol > li:last-child {
+  padding-bottom: 0;
+}
 
-  ol > li::before {
+    ol > li::before {
     content: "";
     position: absolute;
     top: 0.2rem;
@@ -42,8 +46,8 @@ import { experience } from "../data/experience";
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background: var(--burgundy);
-  }
+    background: var(--accent-text);
+    }
 
   .period {
     margin: 0;

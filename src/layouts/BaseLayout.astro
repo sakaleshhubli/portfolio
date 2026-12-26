@@ -4,15 +4,24 @@ import ScrollTicks from "../components/ScrollTicks.astro";
 
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Sakaleshwar C Hubli — Software Engineer building systems in Rust, Go, Python, and ML.",
+} = Astro.props;
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
+    <link rel="preload" href="/fonts/NDot_55.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/NType82-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <script is:inline>
       // Runs before the page paints, so the wrong theme never flashes.
