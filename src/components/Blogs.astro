@@ -1,0 +1,64 @@
+---
+import Section from "./Section.astro";
+import { blogs } from "../data/blogs";
+---
+
+<Section title="Blogs">
+  <ul>
+    {blogs.map((blog) => (
+      <li>
+        <a href={blog.url} target="_blank" rel="noreferrer">
+          <span class="meta">{blog.source} · {blog.date}</span>
+          <h3>{blog.title}</h3>
+          <p>{blog.summary}</p>
+          <span class="read">Read ↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 1180px;
+    margin: var(--space-lg) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: var(--space-lg);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--bg);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  a:hover,
+  a:focus-visible {
+    border-color: var(--burgundy);
+    transform: translateY(-6px);
+  }
+
+  .meta,
+  .read {
+    font-size: 1rem;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  h3 {
+    margin: var(--space-md) 0;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0 0 var(--space-md);
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+</style>

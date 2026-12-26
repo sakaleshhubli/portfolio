@@ -1,0 +1,76 @@
+---
+import Section from "./Section.astro";
+import { volunteering } from "../data/volunteering";
+---
+
+<Section title="Volunteering">
+  <ul>
+    {volunteering.map((item, i) => (
+      <li>
+        <span class="index" aria-hidden="true">0{i + 1}</span>
+        <h3>{item.role}</h3>
+        <p>{item.org}</p>
+        {item.period && <p class="period">{item.period}</p>}
+        <ul class="points">
+          {item.points.map((point) => <li>{point}</li>)}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  ul:not(.points) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-md);
+    max-width: 1180px;
+    margin: var(--space-lg) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul:not(.points) > li {
+    padding: var(--space-lg);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--bg);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  ul:not(.points) > li:hover {
+    border-color: var(--burgundy);
+    transform: translateY(-6px);
+  }
+
+  .index {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--burgundy);
+  }
+
+  h3 {
+    margin: var(--space-md) 0 var(--space-sm);
+    font-size: 1.6rem;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  .period {
+    margin-top: var(--space-sm);
+    font-size: 1rem;
+    opacity: 0.65;
+  }
+
+  .points {
+    margin: var(--space-md) 0 0;
+    padding-left: 1.2rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+</style>

@@ -4,9 +4,11 @@ import Navbar from "../components/Navbar.astro";
 import Hero from "../components/Hero.astro";
 import Skills from "../components/Skills.astro";
 import Projects from "../components/Projects.astro";
-import Section from "../components/Section.astro";
 import Experience from "../components/Experience.astro";
-import { navLinks } from "../data/nav";
+import Volunteering from "../components/Volunteering.astro";
+import Contact from "../components/Contact.astro";
+import Section from "../components/Section.astro";
+import Blogs from "../components/Blogs.astro";
 ---
 
 <BaseLayout title="Sakaleshwar C Hubli — Software Engineer">
@@ -16,6 +18,8 @@ import { navLinks } from "../data/nav";
     <Skills />
     <Projects />
     <Experience />
-    {navLinks.filter((name) => !["Skills", "Projects", "Experience"].includes(name)).map((name) => <Section title={name} />)}
+    <Volunteering />
+    <Blogs />
+    <Contact />
   </main>
 </BaseLayout>

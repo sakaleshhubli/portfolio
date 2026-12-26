@@ -1,0 +1,85 @@
+---
+import Section from "./Section.astro";
+import { contactLinks } from "../data/contact";
+
+const links = contactLinks.filter((link) => link.href);
+---
+
+<Section title="Contact">
+  <ul>
+    {links.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          target={link.href.startsWith("http") ? "_blank" : undefined}
+          rel="noreferrer"
+        >
+          <span class="label">{link.label}</span>
+          <span class="handle">{link.handle}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  ul {
+    max-width: 1180px;
+    margin: var(--space-lg) auto 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-sm) var(--space-lg);
+    padding: var(--space-lg) var(--space-md);
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.25s ease, color 0.25s ease, padding 0.25s ease;
+  }
+
+  a:hover,
+  a:focus-visible {
+    padding-left: var(--space-lg);
+    background: var(--burgundy);
+    color: var(--white);
+  }
+
+  .label {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-transform: uppercase;
+  }
+
+  .handle {
+    grid-row: 2;
+    overflow-wrap: anywhere;
+    font-size: 1.1rem;
+    opacity: 0.75;
+  }
+
+  .arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 2rem;
+  }
+
+  @media (min-width: 700px) {
+    a {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    .handle {
+      grid-row: auto;
+    }
+
+    .arrow {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+</style>
