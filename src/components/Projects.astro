@@ -7,6 +7,10 @@ import { projects } from "../data/projects";
     <div class="heading">
       <h2>Projects</h2>
       <span class="line" aria-hidden="true"><span data-bar></span></span>
+      <div class="nav" data-nav hidden>
+        <button type="button" class="pill" data-prev aria-label="Previous project">←</button>
+        <button type="button" class="pill" data-next aria-label="Next project">→</button>
+      </div>
     </div>
 
     <div class="viewport" data-viewport>
@@ -55,6 +59,7 @@ import { projects } from "../data/projects";
   }
 
   .heading,
+  .viewport,
   [data-track] {
     --edge: max(var(--space-lg), (100% - 1180px) / 2);
   }
@@ -85,11 +90,30 @@ import { projects } from "../data/projects";
     transform-origin: left;
   }
 
-  /* Default: swipe sideways. Used on phones and without JavaScript */
+  .nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .nav[hidden] {
+    display: none;
+  }
+
+  .nav button {
+    cursor: pointer;
+  }
+
+  .nav button:disabled {
+    cursor: default;
+    opacity: 0.3;
+  }
+
+  /* Cards scroll sideways; the page itself scrolls normally */
   .viewport {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding: 0 var(--space-lg);
+    scroll-padding: 0 var(--edge);
+    overscroll-behavior-x: contain;
   }
 
   [data-track] {
@@ -98,7 +122,7 @@ import { projects } from "../data/projects";
     width: max-content;
     min-width: 100%;
     margin: 0;
-    padding: var(--space-lg) var(--space-lg);
+    padding: var(--space-lg) var(--edge);
     list-style: none;
   }
 
@@ -224,30 +248,6 @@ import { projects } from "../data/projects";
 
   .links {
     margin-top: auto;
-  }
-
-  /* Desktop: the script pins the section, and scrolling down moves the cards */
-  .is-pinned {
-    padding: 0;
-  }
-
-  .is-pinned .stage {
-    position: sticky;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 100svh;
-    padding-top: 4.5rem;
-  }
-
-  .is-pinned .viewport {
-    overflow: hidden;
-    scroll-snap-type: none;
-  }
-
-  .is-pinned [data-track] {
-    padding-inline: var(--edge);
   }
 
   @media (prefers-reduced-motion: reduce) {

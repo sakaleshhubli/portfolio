@@ -64,6 +64,9 @@ if (container && canvas) {
     active: false,
   };
 
+  // Head turn: eases from x/y toward tx/ty, each in the range -1..1
+  const look = { x: 0, y: 0, tx: 0, ty: 0 };
+
   function alphaLevel(value: number): number {
     const clamped = Math.max(0, Math.min(1, value));
     return Math.min(LEVELS - 1, Math.floor(clamped * LEVELS));
@@ -157,6 +160,10 @@ if (container && canvas) {
     const hasPointer = !reduced && pointer.active;
     let anyActive = hasPointer || Math.abs(pointer.vx) > 0.1 || Math.abs(pointer.vy) > 0.1;
 
+    look.x += (look.tx - look.x) * 0.06;
+    look.y += (look.ty - look.y) * 0.06;
+    if (Math.abs(look.tx - look.x) + Math.abs(look.ty - look.y) > 0.005) anyActive = true;
+
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       let energy = 0;
@@ -209,8 +216,13 @@ if (container && canvas) {
       }
 
       const bucket = energy > 0.28 ? HOVER_BUCKET : p.bucket;
-      const drawX = Math.round(p.x * dpr - halfSlotW);
-      const drawY = Math.round(p.y * dpr - halfSlotH);
+      // Shoulders stay still; the middle of the face travels furthest, like a turn
+      const head = 1 - smoothstep(height * 0.5, height * 0.72, p.oy);
+      const fx = (p.ox - width * 0.5) / (width * 0.22);
+      const fy = (p.oy - height * 0.32) / (height * 0.26);
+      const depth = head * (0.6 + 0.7 * Math.max(0, 1 - fx * fx - fy * fy));
+      const drawX = Math.round((p.x + look.x * depth * width * 0.017) * dpr - halfSlotW);
+      const drawY = Math.round((p.y + look.y * depth * height * 0.011) * dpr - halfSlotH);
 
       ctx.drawImage(
         atlas,
@@ -515,6 +527,27 @@ if (container && canvas) {
     pointer.x = -9999;
     pointer.y = -9999;
   });
+
+  // The head follows the cursor anywhere on the page
+  const clampUnit = (v: number) => Math.max(-1, Math.min(1, v));
+  function turnToward(tx: number, ty: number) {
+    if (reduced) return;
+    look.tx = tx;
+    look.ty = ty;
+    startLoop();
+  }
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      const rect = canvas.getBoundingClientRect();
+      turnToward(
+        clampUnit((e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2)),
+        clampUnit((e.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2))
+      );
+    },
+    { passive: true }
+  );
+  document.documentElement.addEventListener("pointerleave", () => turnToward(0, 0));
 
   // Pause rendering when scrolled off-screen
   if ("IntersectionObserver" in window) {

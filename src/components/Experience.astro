@@ -7,7 +7,9 @@ import { experience } from "../data/experience";
   <ol>
     {experience.map((role) => (
       <li>
-        <p class="period">{role.start} - {role.end}</p>
+        {role.start && (
+          <p class="period">{role.start} - {role.end}</p>
+        )}
         <h3>{role.title}</h3>
         <p class="company">{role.company}</p>
         {role.points.length > 0 && (
