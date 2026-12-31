@@ -1,0 +1,18 @@
+<canvas class="backdrop" data-backdrop aria-hidden="true"></canvas>
+
+<style>
+  /* Sits above the page's dot grid and below all content */
+  .backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100vw;
+    height: 100lvh;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import "../scripts/backdrop";
+</script>

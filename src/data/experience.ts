@@ -8,8 +8,8 @@ interface Role {
 
 export const experience: Role[] = [
   {
-    title: "ABC Engineer Intern",
-    company: "XYZ",
+    title: "Solutions Engineer Intern",
+    company: "Redacto.ai",
     start: "Jan 2027",
     end: "Present",
     points: [
@@ -20,13 +20,13 @@ export const experience: Role[] = [
   },
   {
     title: "Video Editor",
-    company: "Tech with Yeshwanth - Education YouTube Channel",
+    company: "Tech with Yeshwanth - Tech Education YouTube Channel",
     start: "Nov 2025",
     end: "May 2026",
     points: [
-      "Edited educational tech videos, from raw recordings to the final upload.",
+      "Edited long form tutorial videos, from raw recordings to the final upload.",
       "Cut pauses and mistakes and tightened pacing to keep lessons easy to follow.",
-      "Added captions, on-screen text and graphics to explain technical concepts.",
+      "Added animations, on-screen text and graphics to explain technical concepts.",
     ],
   },
 ];
